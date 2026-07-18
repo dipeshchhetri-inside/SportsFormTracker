@@ -1,4 +1,8 @@
-# ACL Form Coach
+# SportsFormTracker
+
+Tracks form of athletes playing sports.
+
+## ACL Form Coach
 
 A quick browser-based AI demo for ACL rehab form tracking. It uses a Hugging
 Face Transformers.js-compatible YOLOv8 pose model (`Xenova/yolov8n-pose`) to
