@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ACL Form Coach</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="stage">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">Hugging Face YOLO pose demo</p>
+            <h1>ACL Form Coach</h1>
+          </div>
+          <button id="cameraButton" class="primary-button">Start camera</button>
+        </div>
+
+        <div class="video-wrap">
+          <video id="video" playsinline muted></video>
+          <canvas id="overlay"></canvas>
+          <div id="emptyState" class="empty-state">
+            <strong>Camera off</strong>
+            <span>Select an exercise, then start the camera to track your form.</span>
+          </div>
+        </div>
+
+        <div class="status-grid">
+          <article>
+            <span>Form status</span>
+            <strong id="formStatus">Waiting</strong>
+          </article>
+          <article>
+            <span>Feedback</span>
+            <strong id="feedback">No pose detected yet.</strong>
+          </article>
+          <article>
+            <span>Model</span>
+            <strong id="modelStatus">Not loaded</strong>
+          </article>
+        </div>
+      </section>
+
+      <aside class="coach-panel">
+        <div>
+          <p class="eyebrow">Exercise list</p>
+          <h2>ACL rehab moves</h2>
+        </div>
+        <div id="exerciseList" class="exercise-list"></div>
+
+        <section class="notes">
+          <h3>How scoring works</h3>
+          <p>
+            The app reads hip, knee, ankle, shoulder, and foot keypoints from a
+            YOLOv8 pose model on Hugging Face, then checks simple rehab form
+            rules for the selected movement.
+          </p>
+          <div class="legend">
+            <span><i class="good"></i>Good</span>
+            <span><i class="warn"></i>Slightly off</span>
+            <span><i class="bad"></i>Way off</span>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
